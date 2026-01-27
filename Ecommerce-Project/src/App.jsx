@@ -4,7 +4,7 @@ import { HomePage } from './pages/HomePage'
 import { Routes, Route } from 'react-router'
 import { CheckoutPage } from './pages/CheckoutPage'
 import { Orders } from './pages/Orders'
-import {TrackingPage} from './pages/TrackingPage'
+import {TrackingPage} from './pages/TrackingPage.jsx'
 
 /* Routing => helps to create multiple pages using 1 html file 
 changes in the files will relfect in all pages(Aka SPA (single page application))
