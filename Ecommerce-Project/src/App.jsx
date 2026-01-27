@@ -1,10 +1,11 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import './App.css'
 import { HomePage } from './pages/HomePage'
 import { Routes, Route } from 'react-router'
 import { CheckoutPage } from './pages/CheckoutPage'
 import { Orders } from './pages/Orders'
 import {TrackingPage} from './pages/TrackingPage.jsx'
+import axios from 'axios'
 
 /* Routing => helps to create multiple pages using 1 html file 
 changes in the files will relfect in all pages(Aka SPA (single page application))
@@ -17,13 +18,18 @@ download react-router (package) */
 // element=> tells react which component or element to dispaly
 // index= path="/"
 function App() {
+    const [cart,setCart]=useState([])
 
+    useEffect(()=>{
+        axios.get('/api/cart-items?expand=product') //expand=product is a query param and it add more info with the req
+        .then((response)=> setCart(response.data))
+    },[])
 
   return (
     <Routes>
-      <Route index element={<HomePage />} />
-      <Route path="checkout" element={<CheckoutPage />} />
-      <Route path="orders" element={<Orders />} />
+      <Route index element={<HomePage cart={cart} />} />
+      <Route path="checkout" element={<CheckoutPage  cart={cart} />} />
+      <Route path="orders" element={<Orders cart={cart} />} />
       <Route path="tracking" element={<TrackingPage />}></Route>
     </Routes>
   )
