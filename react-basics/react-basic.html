@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>React Basics</title>
+  </head>
+  <body>
+    <div class="js-container2"></div>
+    <div class="js-container"></div>
+
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+    <script src="https://unpkg.com/supersimpledev/dayjs.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script type="text/babel">
+      const container = document.querySelector('.js-container');
+      const container2 = document.querySelector('.js-container2');
+      const div=(
+      <div>
+        <button class="but1">Button1</button>
+        <button class="but2">Button2</button>
+        <button class="but3">Button2</button>
+        <p>Siuuuuuuu{2+2}</p>
+      </div>
+    );
+
+    const production=23;
+    const shipping=23;
+    const total=production+shipping;
+    const today=dayjs().format('MMMM D')
+    const current=dayjs().format('HH:mm:ss')
+    
+    const div2=(
+      <div>
+        <p>Today is {today}</p>
+        <p>current Time is {current}</p>
+        <p>Product Cost : ${production}</p>
+        <p>Shipping Cost : ${shipping}</p>
+        <p>Total cost : ${total}</p>
+        <button>1</button>
+      </div>
+    );
+    
+    
+    function displayClock(){
+      const current=dayjs().format('HH:mm:ss')
+
+      const div3=(
+        <div>
+          <p>Today is {current}</p>
+        </div>
+      );
+
+      ReactDOM.createRoot(container2).render(div3)
+
+    }
+
+    displayClock()
+    setInterval(displayClock,1000)
+      ReactDOM.createRoot(container).render(div2);
+      // ReactDOM.createRoot(container).render('Welcome to SuperSimpleDev React Course'); X (can be called once)
+    </script>
+  </body>
+</html>

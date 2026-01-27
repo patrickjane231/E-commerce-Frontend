@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>React Basics</title>
+    <style>
+        .onoff {
+            background-color: rgb(25, 135, 84);
+            color: white;
+            padding: 5px 10px;
+            border: none;
+        }
+
+        .a4 {
+            display: flex;
+            justify-content: right;
+        }
+
+        .isOn {
+            background-color: rgb(25, 135, 84);
+        }
+
+        .isOff {
+            background-color: rgb(220, 53, 69);
+        }
+
+        .isOn,
+        .isOff {
+            color: white;
+            padding: 5px 10px;
+            border: none;
+            border-radius: 4px;
+        }
+
+        .pas {
+            margin-top: 20px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .log-sig {
+            margin-top: 10px;
+        }
+
+        .login {
+            margin-right: 10px
+        }
+
+        .login,
+        .signUp {
+            background-color: rgb(0, 123, 255);
+            padding: 10px 15px;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .email {
+            margin-bottom: 5px;
+        }
+
+        .password {
+            margin-right: 5px;
+        }
+
+        .email,
+        .password {
+            padding: 10px 15px;
+            border-radius: 4px;
+            border: 1px solid;
+            font-family: Arial;
+            font-size: 14px;
+            max-width: 200px;
+        }
+
+        .time-container{
+            margin-top : 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Exercises</h1>
+    <div class="js-container"></div>
+    <div class="js-container2"></div>
+    <div class="js-container3"></div>
+    <div class="js-container4"></div>
+
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+    <script src="https://unpkg.com/supersimpledev/dayjs.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script type="text/babel">
+        const container = document.querySelector('.js-container');
+        const container2 = document.querySelector('.js-container2');
+        const container3 = document.querySelector('.js-container3');
+        const container4 = document.querySelector('.js-container4');
+
+        function HandlingButton() {
+
+            const [buttonStatus, buttonUpdate] = React.useState(true)
+
+            console.log(buttonStatus);
+            function updateStatus(event) {
+                buttonUpdate((!buttonStatus))
+            }
+
+            return (
+                <div>
+                    <button onClick={updateStatus} class={buttonStatus ? 'isOn' : 'isOff'}>{buttonStatus ? 'ON' : 'OFF'}</button>
+                </div>
+            )
+        }
+
+        const div = (
+            <div class="a4">
+                <button class="onoff">ON</button>
+            </div>
+        )
+
+
+        function PasswordShit() {
+
+            const [status, updateStatus] = React.useState(false)
+
+            function visibilityStatus() {
+                updateStatus((!status))
+            }
+
+            return (
+                <div class='pas'>
+                    <div class="email-container">
+                        <input type="text" class="email" placeholder="Email" />
+                    </div>
+
+                    <div class="password-container">
+                        <input type={status ? 'password' : 'type'} class="password" placeholder="Password" />
+                        <button onClick={visibilityStatus} class="show">{status ? 'Show' : 'Hide'}</button>
+                    </div>
+
+                    <div class='log-sig'>
+                        <button class="login">LogIn</button>
+                        <button class="signUp">SignUp</button>
+                    </div>
+                </div>
+            )
+        }
+
+        function Time() {
+
+
+            const [time, updateTime] = React.useState(dayjs().format('HH:mm:ss'))
+
+            React.useEffect(() => {
+                setInterval(() => {
+                    updateTime(dayjs().format('HH:mm:ss'))
+                }, 1000)
+            })
+
+            return (
+                <div class="time-container">
+                    {time}
+                </div>
+            )
+
+        }
+
+        ReactDOM.createRoot(container).render(div)
+        ReactDOM.createRoot(container2).render(<HandlingButton />)
+        ReactDOM.createRoot(container3).render(<PasswordShit />)
+        ReactDOM.createRoot(container4).render(<Time />)
+        // ReactDOM.createRoot(container).render('Welcome to SuperSimpleDev React Course'); X (can be called once)
+    </script>
+</body>
+
+</html>

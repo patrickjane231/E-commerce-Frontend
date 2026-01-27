@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>React Basics</title>
+</head>
+
+<body>
+    <div class="js-container2"></div>
+    <div class="js-container"></div>
+
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+    <script src="https://unpkg.com/supersimpledev/dayjs.js"></script>
+    <script src="https://unpkg.com/supersimpledev/chatbot.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script type="text/babel">
+        const container = document.querySelector('.js-container');
+        const container2 = document.querySelector('.js-container2');
+
+
+        function ChatInput({chatMessages,setChatMessage}) {
+
+            const [inputText,setInputText]=React.useState('')
+
+            function saveInputText(event){
+                setInputText(event.target.value)
+            }
+            
+
+            function sendMessage() {
+                // setChatMessage([
+                //     ...chatMessages, //spread operator (spreads messages in this array)
+                //     {
+                //         message: inputText,
+                //         sender: 'user',
+                //         id: crypto.randomUUID()
+                //     }]);
+
+                //     const response=Chatbot.getResponse(inputText);
+                //     console.log(response);
+
+                //     //state doesn't update immediately , it's updated after the code is finished
+                //     //so at this point our msgs will be lost cause we did't save it in a variable , so thats why our msgs doesn't gets printed
+                //     setChatMessage([
+                //     ...chatMessages, //spread operator (spreads messages in this array)
+                //     {
+                //         message: response,
+                //         sender: 'robot',
+                //         id: crypto.randomUUID()
+                //     }]);
+
+                const newChatMessages=[
+                    ...chatMessages, //spread operator (spreads messages in this array)
+                    {
+                        message: inputText,
+                        sender: 'user',
+                        id: crypto.randomUUID()
+                    }]
+
+                setChatMessage(newChatMessages);
+
+                    const response=Chatbot.getResponse(inputText);
+                    console.log(response);
+
+                    setChatMessage([
+                    ...newChatMessages, //spread operator (spreads messages in this array)
+                    {
+                        message: response,
+                        sender: 'robot',
+                        id: crypto.randomUUID()
+                    }]);
+
+                    setInputText('')
+            }
+
+            return (
+
+                <>
+                    <input
+                        placeholder="Send a message to ChatBot"
+                        size="30"
+                        onChange={saveInputText}
+                        value={inputText} //this is controlled input whenever we send click message the value in the input would be updated
+                    />
+                    <button class="send" onClick={sendMessage}>Send</button>
+                </>
+            )
+        }
+
+        function ChatMessage({ message, sender }) {
+
+
+            return (
+                <div>
+                    {sender === 'robot' &&
+                        (<img src="robot.png" width="50" />)
+                    }
+
+                    {message}
+
+                    {sender === 'user' &&
+                        (<img src="user.png" width="50" />)
+                    }
+                </div>
+            )
+
+        }
+
+        //State=Data connectted to the HTML, when we update the data HTML gets updated automatically!!
+
+        function ChatMessages({chatMessages}) {
+            // const chatMessages = [{
+            //     message: "Hola Amigo!",
+            //     sender: "user",
+            //     id: 'id1'
+            // }, {
+            //     message: "Hello How can i help you?",
+            //     sender: "robot",
+            //     id: 'id2'
+            // }, {
+            //     message: "What Day is today",
+            //     sender: "user",
+            //     id: 'id3'
+            // }, {
+            //     message: "Today is 23 january",
+            //     sender: "robot",
+            //     id: 'id4'
+            // }];
+
+            // const [chatMessages,setChatMessage] = React.useState([{ //converting the data into state
+            //     message: "Hola Amigo!",
+            //     sender: "user",
+            //     id: 'id1'
+            // }, {
+            //     message: "Hello How can i help you?",
+            //     sender: "robot",
+            //     id: 'id2'
+            // }, {
+            //     message: "What Day is today",
+            //     sender: "user",
+            //     id: 'id3'
+            // }, {
+            //     message: "Today is 23 january",
+            //     sender: "robot",
+            //     id: 'id4'
+            // }])
+
+            //use state gives us 2 values
+            // const chatMessages = array[0]// first value is the current data
+            // const setChatMessage = array[1]//second value is the update function to upate the existing data
+
+            // or
+
+            // const [chatMessages,setChatMessages]=array //array destructuring
+
+            //we dont update the data directly first we make the copy of the data and then upate the copy
+            // if we try to upate the data directly like this
+
+            // chatMessages.push({
+            //     message: "Hello How can i help you?",
+            //     sender: "robot",
+            //      id: 'id2'
+            // })
+
+            // React wont upate the HTML,we should use the upate function(array[1]), then react will upate the HTML and the data
+            // function sendMessage() {
+            //     setChatMessage([
+            //         ...chatMessages, //spread operator (spreads messages in this array)
+            //         {
+            //             message: 'test',
+            //             sender: 'user',
+            //             id: crypto.randomUUID()
+            //         }]);
+            // }
+
+            //this was just here for the practice,(it's now being used in ChatInput component)
+
+            return (
+                <>
+
+                    {chatMessages.map((chatMessage) => {
+                        return (
+                            <>
+                                <ChatMessage
+                                    message={chatMessage.message}
+                                    sender={chatMessage.sender}
+                                    key={chatMessage.id} />
+                            </>
+                        )
+
+                    })}
+                </>
+            )
+
+        }
+        function App() {
+            //so instead of writing the components we are not generating them here using JS
+            // const chatMessages = [{
+            //     message: "Hola Amigo!",
+            //     sender: "user",
+            //     id: 'id1'
+            // }, {
+            //     message: "Hello How can i help you?",
+            //     sender: "robot",
+            //     id: 'id2'
+            // }, {
+            //     message: "What Day is today",
+            //     sender: "user",
+            //     id: 'id3'
+            // }, {
+            //     message: "Today is 23 january",
+            //     sender: "robot",
+            //     id: 'id4'
+            // }]
+
+            // const chatMessagesComponent = chatMessages.map((chatMessage) => {
+            //     return (
+            //         <ChatMessage
+            //             message={chatMessage.message}
+            //             sender={chatMessage.sender}
+            //             key={chatMessage.id} />
+            //     )
+            // })
+
+            // since they were part of Chat Message component so it's better to but them in it's own component
+
+            //this is uplifting the state,it was previously in Chat Messages component,but it will be shared amount both ChatInput and ChatMessage
+             const [chatMessages,setChatMessage] = React.useState([{ //converting the data into state
+                message: "Hola Amigo!",
+                sender: "user",
+                id: 'id1'
+            }, {
+                message: "Hello How can i help you?",
+                sender: "robot",
+                id: 'id2'
+            }, {
+                message: "What Day is today",
+                sender: "user",
+                id: 'id3'
+            }, {
+                message: "Today is 23 january",
+                sender: "robot",
+                id: 'id4'
+            }])
+
+            return (
+                <>
+                    <ChatInput 
+                    chatMessages={chatMessages}
+                    setChatMessage={setChatMessage}
+                    />
+
+                    <ChatMessages 
+                    chatMessages={chatMessages}
+                    />
+                </>
+            )
+        }
+
+
+
+        ReactDOM.createRoot(container).render(<App />) //we are rendering the component here!!!
+
+    </script>
+</body>
+
+</html>
