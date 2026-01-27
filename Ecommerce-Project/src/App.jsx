@@ -3,6 +3,8 @@ import './App.css'
 import { HomePage } from './pages/HomePage'
 import { Routes, Route } from 'react-router'
 import { CheckoutPage } from './pages/CheckoutPage'
+import { Orders } from './pages/Orders'
+import {TrackingPage} from './pages/TrackingPage'
 
 /* Routing => helps to create multiple pages using 1 html file 
 changes in the files will relfect in all pages(Aka SPA (single page application))
@@ -20,7 +22,9 @@ function App() {
   return (
     <Routes>
       <Route index element={<HomePage />} />
-      <Route path="checkout" element={<CheckoutPage />}/>
+      <Route path="checkout" element={<CheckoutPage />} />
+      <Route path="orders" element={<Orders />} />
+      <Route path="tracking" element={<TrackingPage />}></Route>
     </Routes>
   )
 }
