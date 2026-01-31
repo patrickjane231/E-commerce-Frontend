@@ -5,7 +5,7 @@ import axios from 'axios'; //make request cleaner
 import { useEffect, useState } from 'react'; //lets us control when some code runs
 import { HomeProductsGrid } from './HomeProductsGrid';
 //by default use Effect runs the code everytime when a component is created or updated but we can control it
-export function HomePage({ cart }) {
+export function HomePage({ cart,fetchCartData }) {
 
     // const product= fetch('http://localhost:3000/api/products')
     // .then((response)=> response.json())
@@ -34,7 +34,7 @@ export function HomePage({ cart }) {
 
 
             <div className="home-page">
-                <HomeProductsGrid products={products} />
+                <HomeProductsGrid products={products} fetchCartData={fetchCartData} />
             </div>
         </>
     )

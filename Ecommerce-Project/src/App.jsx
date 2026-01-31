@@ -19,22 +19,20 @@ download react-router (package) */
 // element=> tells react which component or element to dispaly
 // index= path="/"
 function App() {
-  const [cart, setCart] = useState([])
+  const [cart, setCart] = useState([]);
+  const fetchCartData = async function () {
 
+    const response = await axios.get('/api/cart-items?expand=product'); //expand=product is a query param and it add more info with the req
+    setCart(response.data)
+  }
   useEffect(() => {
-
-    const fetchCartData = async function () {
-
-      const response = await axios.get('/api/cart-items?expand=product'); //expand=product is a query param and it add more info with the req
-      setCart(response.data)
-    }
 
     fetchCartData()
   }, [])
 
   return (
     <Routes>
-      <Route index element={<HomePage cart={cart} />} />
+      <Route index element={<HomePage cart={cart} fetchCartData={fetchCartData} />} />
       <Route path="checkout" element={<CheckoutPage cart={cart} />} />
       <Route path="orders" element={<Orders cart={cart} />} />
       <Route path="tracking/:orderId/:productId" element={<TrackingPage cart={cart} />} />
