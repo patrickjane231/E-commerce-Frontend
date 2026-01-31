@@ -1,16 +1,20 @@
 import { Header } from '../Components/Header'
 import './TrackingPage.css'
-
+import { useParams } from 'react-router'
+import { Link } from 'react-router';
 export function TrackingPage({cart}) {
+    const { orderId, productId } = useParams();
+    console.log('this is shit')
+    console.log(orderId,productId)
     return (
         <>
         <Header cart={cart} />
 
             <div className="tracking-page">
                 <div className="order-tracking">
-                    <a className="back-to-orders-link link-primary" href="/orders">
+                    <Link to="/orders" className="back-to-orders-link link-primary" href="/orders">
                         View all orders
-                    </a>
+                    </Link>
 
                     <div className="delivery-date">
                         Arriving on Monday, June 13
