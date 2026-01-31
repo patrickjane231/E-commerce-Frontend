@@ -40,7 +40,7 @@ export function CheckoutPage({ cart ,fetchCartData}) {
                 <div className="checkout-grid">
 
                     <OrderSummary deliveryOptions={deliveryOptions} cart={cart} fetchCartData={fetchCartData} />
-                    <PaymentSummary paymentSummary={paymentSummary} />
+                    <PaymentSummary paymentSummary={paymentSummary} fetchAppData={fetchCartData} fetchCartData={fetchCartData}/>
                 </div>
             </div>
         </>
