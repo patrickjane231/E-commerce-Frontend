@@ -21,8 +21,14 @@ function App() {
     const [cart,setCart]=useState([])
 
     useEffect(()=>{
-        axios.get('/api/cart-items?expand=product') //expand=product is a query param and it add more info with the req
-        .then((response)=> setCart(response.data))
+
+      const fetchCartData=async function(){
+
+        const response = await axios.get('/api/cart-items?expand=product'); //expand=product is a query param and it add more info with the req
+        setCart(response.data)
+      }
+
+      fetchCartData()
     },[])
 
   return (
