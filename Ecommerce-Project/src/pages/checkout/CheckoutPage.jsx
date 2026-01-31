@@ -9,7 +9,7 @@ import { CheckoutHeader } from './CheckoutHeader'
 import { OrderSummary } from './OrderSummary'
 import { PaymentSummary } from './PaymentSummary'
 
-export function CheckoutPage({ cart }) {
+export function CheckoutPage({ cart ,fetchCartData}) {
 
     const [deliveryOptions, setDeliveryOptions] = useState([])
     const [paymentSummary, setPaymentSummary] = useState(null)
@@ -28,7 +28,7 @@ export function CheckoutPage({ cart }) {
         }
 
         fetchAppData()
-    }, [])
+    }, [cart])//re-runs it as soon as there's change in cart(doing this for payment summary)
     return (
         <>
             <title>Checkout</title>
@@ -39,7 +39,7 @@ export function CheckoutPage({ cart }) {
 
                 <div className="checkout-grid">
 
-                    <OrderSummary deliveryOptions={deliveryOptions} cart={cart} />
+                    <OrderSummary deliveryOptions={deliveryOptions} cart={cart} fetchCartData={fetchCartData} />
                     <PaymentSummary paymentSummary={paymentSummary} />
                 </div>
             </div>
