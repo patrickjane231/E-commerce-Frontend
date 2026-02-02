@@ -209,3 +209,13 @@
   margin-top: 20px;
   margin-bottom: 19px;
 }
+
+.quantity-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.quantity-input {
+  width: 50px;
+}

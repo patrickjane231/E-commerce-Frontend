@@ -2,18 +2,44 @@ import dayjs from "dayjs"
 import { formatMoney } from "../../utils/money"
 import { DeliveryOptions } from "./DeliveryOptions"
 import axios from "axios"
+import { useState } from "react"
 
-export function OrderSummary({deliveryOptions,cart,fetchCartData}) {
+export function OrderSummary({ deliveryOptions, cart, fetchCartData }) {
+
+
+
     return (
         <div className="order-summary">
 
             {deliveryOptions.length > 0 && cart.map((cartItem) => {
+                const [quantity, setQuantity] = useState(cartItem.quantity)
 
+                const [isUpdating, setUpdate] = useState(false)
+
+               async function toggleUpdate() {
+                    if (isUpdating) {
+                        await axios.put(`/api/cart-items/${cartItem.productId}`, {
+                            quantity: Number(quantity),
+                        });
+
+                        await fetchCartData();
+                        setUpdate(false);
+                    } else {
+                        setUpdate(true)
+                    }
+                }
                 const selectedDeliveryOption = deliveryOptions.find((deliveryOption) => {
                     return deliveryOption.id === cartItem.deliveryOptionId
                 })
 
-                const deleteReq=async ()=>{
+                function checkInput(event) {
+                    console.log(event.target.value)
+                    setQuantity(event.target.value)
+                    console.log(quantity)
+                }
+
+
+                const deleteReq = async () => {
                     await axios.delete(`/api/cart-items/${cartItem.productId}`)
                     await fetchCartData()
                 }
@@ -36,20 +62,27 @@ export function OrderSummary({deliveryOptions,cart,fetchCartData}) {
                                     ${formatMoney(cartItem.product.priceCents)}
                                 </div>
                                 <div className="product-quantity">
-                                    <span>
-                                        Quantity: <span className="quantity-label">{cartItem.quantity}</span>
-                                    </span>
-                                    <span className="update-quantity-link link-primary">
-                                        Update
-                                    </span>
-                                    <span className="delete-quantity-link link-primary" 
-                                    onClick={deleteReq}>
-                                        Delete
-                                    </span>
+                                    <div className="quantity-row">
+                                        <span>
+                                            Quantity: <span className="quantity-label">{cartItem.quantity}</span>
+                                        </span>
+
+                                        {isUpdating && (
+                                            <input className="quantity-input" type="text" value={quantity} onChange={checkInput} />
+                                        )}
+
+                                        <span className="update-quantity-link link-primary" onClick={toggleUpdate}>
+                                            Update
+                                        </span>
+
+                                        <span className="delete-quantity-link link-primary" onClick={deleteReq}>
+                                            Delete
+                                        </span>
+                                    </div>
                                 </div>
                             </div>
 
-                         <DeliveryOptions deliveryOptions={deliveryOptions} cartItem={cartItem} fetchCartData={fetchCartData} />
+                            <DeliveryOptions deliveryOptions={deliveryOptions} cartItem={cartItem} fetchCartData={fetchCartData} />
                         </div>
                     </div>
                 )

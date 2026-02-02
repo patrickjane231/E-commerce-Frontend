@@ -29,6 +29,8 @@ export function CheckoutPage({ cart ,fetchCartData}) {
 
         fetchAppData()
     }, [cart])//re-runs it as soon as there's change in cart(doing this for payment summary)
+
+    
     return (
         <>
             <title>Checkout</title>

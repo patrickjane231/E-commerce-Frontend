@@ -4,6 +4,17 @@ import axios from "axios"
 
 export function Products({product,fetchCartData}) {
         const [quantity,setQuantity]=useState(1)
+
+        const [status,setStatus]=useState(false)
+
+        function changeStatus(){
+            setStatus(true)
+            console.log("true")
+            setTimeout(()=>{
+                setStatus(false)
+            console.log("false")
+            },2000)
+        }
     return (
         <div className="product-container">
             <div className="product-image-container">
@@ -48,7 +59,8 @@ export function Products({product,fetchCartData}) {
 
             <div className="product-spacer"></div>
 
-            <div className="added-to-cart">
+            <div className="added-to-cart"
+            style={{opacity : status ? 1 : 0}}>
                 <img src="images/icons/checkmark.png" />
                 Added
             </div>
@@ -61,6 +73,8 @@ export function Products({product,fetchCartData}) {
                     });
 
                     await fetchCartData()
+
+                    changeStatus()
                 }}>
                 Add to Cart
             </button>
