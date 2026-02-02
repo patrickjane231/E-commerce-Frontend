@@ -38,6 +38,16 @@ export function OrderSummary({ deliveryOptions, cart, fetchCartData }) {
                     console.log(quantity)
                 }
 
+                async function enterOrCanel(event){
+                    if(event.key==='Enter'){
+                        toggleUpdate()
+                    }
+                    else if(event.key==='Escape'){
+                        setQuantity(cartItem.quantity)
+                        setUpdate(false)
+                    }
+                }
+
 
                 const deleteReq = async () => {
                     await axios.delete(`/api/cart-items/${cartItem.productId}`)
@@ -68,7 +78,8 @@ export function OrderSummary({ deliveryOptions, cart, fetchCartData }) {
                                         </span>
 
                                         {isUpdating && (
-                                            <input className="quantity-input" type="text" value={quantity} onChange={checkInput} />
+                                            <input className="quantity-input" type="text" value={quantity} onChange={checkInput}
+                                            onKeyDown={enterOrCanel} />
                                         )}
 
                                         <span className="update-quantity-link link-primary" onClick={toggleUpdate}>

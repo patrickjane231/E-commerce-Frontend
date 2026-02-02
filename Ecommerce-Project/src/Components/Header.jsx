@@ -1,13 +1,26 @@
 
+import { useState } from 'react'
 import './header.css'
-import {Link} from 'react-router'//lets us go to another page without reloading(a elements does reloads the page when redirecting to another page)
-//instead of href , Link uses t0
+import {Link,useNavigate,useSearchParams} from 'react-router'//lets us go to another page without reloading(a elements does reloads the page when redirecting to another page)
+//instead of href , Link uses to
 export function Header({cart}) {
+    const [searchParams]=useSearchParams()
+    const searchText=searchParams.get('search')
+    
+    const[search,setSearch]=useState(searchText || '')
 
+    const updateSearch=(event)=>{
+        setSearch(event.target.value)
+    }
+    const navigate=useNavigate()
     let totalQuantity=0
     cart.forEach((cartItem)=>{
         totalQuantity+=cartItem.quantity
     })
+
+    const searchProduct=()=>{
+        navigate(`/?search=${search}`)
+    }
     return (
         <>
             <div className="header">
@@ -21,9 +34,9 @@ export function Header({cart}) {
                 </div>
 
                 <div className="middle-section">
-                    <input className="search-bar" type="text" placeholder="Search" />
+                    <input className="search-bar" type="text" placeholder="Search" onKeyDown={updateSearch} />
 
-                    <button className="search-button">
+                    <button className="search-button" onClick={searchProduct}>
                         <img className="search-icon" src="images/icons/search-icon.png" />
                     </button>
                 </div>
